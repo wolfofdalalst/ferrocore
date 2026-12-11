@@ -1,11 +1,10 @@
 mod cmd;
 
+use common::FerroExitCode;
 use std::env;
 use std::ffi::OsString;
 use std::path::Path;
 use std::process::ExitCode;
-
-use common::FerroExitStatus;
 
 fn main() -> ExitCode {
     let mut args = env::args_os();
@@ -21,18 +20,21 @@ fn main() -> ExitCode {
             Some(n) => name = n,
             None => {
                 eprintln!("usage: ferrocore <command> [<args>]");
-                return FerroExitStatus::Usage.into();
+                return ExitCode::from(FerroExitCode::Failure);
             }
         }
     }
 
     let args: Vec<OsString> = args.collect();
-    match name.to_str() {
+    let status = match name.to_str() {
         Some("true") => cmd::true_cmd::run(&args),
         Some("false") => cmd::false_cmd::run(&args),
+        Some("yes") => cmd::yes_cmd::run(&args),
         _ => {
             eprintln!("unknown command: {}", name.to_string_lossy());
-            FerroExitStatus::NotFound.into()
+            FerroExitCode::NotFound
         }
-    }
+    };
+
+    ExitCode::from(status)
 }

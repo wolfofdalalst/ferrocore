@@ -16,19 +16,21 @@ pub fn sole_flag(args: &[OsString]) -> Option<SoleFlag> {
 
 #[repr(u8)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum FerroExitStatus {
+pub enum FerroExitCode {
     Success = 0,
     Failure = 1,
     Usage = 2,
     NotExecutable = 126,
     NotFound = 127,
 }
-impl From<FerroExitStatus> for ExitCode {
-    fn from(status: FerroExitStatus) -> Self {
+
+impl From<FerroExitCode> for ExitCode {
+    fn from(status: FerroExitCode) -> Self {
         ExitCode::from(status as u8)
     }
 }
-impl Termination for FerroExitStatus {
+
+impl Termination for FerroExitCode {
     fn report(self) -> ExitCode {
         self.into()
     }
