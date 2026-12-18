@@ -10,13 +10,16 @@ A cleanroom implementation of GNU coreutils and other command-line tools for Uni
 | `true` | ✅ Done | Exit with status code `0` |
 | `false` | ✅ Done | Exit with status code `1` |
 | `yes` | ✅ Done | Repeatedly output a line until killed |
-| `echo` | Planned | - |
+| `echo` | ✅ Done  | Display a line of text |
 | `pwd` | Planned | - |
+| `whoami` | Planned | - |
+| `hostname` | Planned | - |
 
 ## Usage
 ```bash
-# Build the release binary
+# Build the release binary & execute via cargo
 cargo build --release
+cargo run -- echo "hello there"
 
 # Run directly as a subcommand
 ./target/release/ferrocore yes hello
