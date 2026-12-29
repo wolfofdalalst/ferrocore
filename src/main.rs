@@ -31,6 +31,7 @@ fn main() -> ExitCode {
         Some("false") => cmd::false_cmd::run(&args),
         Some("yes") => cmd::yes_cmd::run(&args),
         Some("echo") => cmd::echo_cmd::run(&args),
+        Some("pwd") => cmd::pwd_cmd::run(&args),
         _ => {
             eprintln!("unknown command: {}", name.to_string_lossy());
             FerroExitCode::NotFound
