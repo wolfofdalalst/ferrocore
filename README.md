@@ -11,8 +11,8 @@ A cleanroom implementation of GNU coreutils and other command-line tools for Uni
 | `false` | ✅ Done | Exit with status code `1` |
 | `yes` | ✅ Done | Repeatedly output a line until killed |
 | `echo` | ✅ Done  | Display a line of text |
-| `pwd` | ✅ Done  | Display a line of text |
-| `whoami` | Planned | Display the full filename of the current working directory |
+| `pwd` | ✅ Done  | Display the full filename of the current working directory |
+| `whoami` | Planned | - |
 | `hostname` | Planned | - |
 
 ## Usage
